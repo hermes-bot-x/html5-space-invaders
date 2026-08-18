@@ -1,0 +1,161 @@
+/* ============================================================
+   Space Invaders — retro CRT arcade styling (no frameworks)
+   ============================================================ */
+
+:root {
+  --neon-green: #39ff14;
+  --neon-magenta: #ff00ff;
+  --neon-cyan: #00e5ff;
+  --neon-yellow: #ffe600;
+  --neon-red: #ff2d2d;
+  --screen-bg: #050505;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #000 radial-gradient(ellipse at center, #101018 0%, #000 75%);
+  color: var(--neon-green);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Arcade cabinet / CRT shell ---------- */
+
+.crt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+}
+
+.screen {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  max-width: 96vw;
+  max-height: 88vh;
+  border-radius: 18px / 22px;
+  overflow: hidden;
+  background: var(--screen-bg);
+  border: 3px solid #1c1c28;
+  box-shadow:
+    0 0 24px rgba(57, 255, 20, 0.18),
+    0 0 90px rgba(57, 255, 20, 0.08),
+    inset 0 0 60px rgba(0, 0, 0, 0.9);
+  animation: crt-flicker 7s infinite;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: var(--screen-bg);
+}
+
+/* Subtle whole-screen flicker */
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  92%      { opacity: 1; }
+  93%      { opacity: 0.94; }
+  94%      { opacity: 1; }
+  97%      { opacity: 0.97; }
+  98%      { opacity: 1; }
+}
+
+/* ---------- Scanline overlay ---------- */
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Moving refresh band, like an old CRT */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.035) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: refresh-band 8s linear infinite;
+}
+
+@keyframes refresh-band {
+  0%   { top: -90px; }
+  100% { top: 600px; }
+}
+
+/* ---------- CRT curvature / vignette ---------- */
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 55%,
+      rgba(0, 0, 0, 0.28) 82%,
+      rgba(0, 0, 0, 0.75) 100%
+    );
+  box-shadow:
+    inset 0 0 44px 10px rgba(0, 0, 0, 0.55),
+    inset 0 0 8px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Hint line under the cabinet ---------- */
+
+.controls-hint {
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: 1px;
+  color: #2f8f2f;
+  text-align: center;
+  text-shadow: 0 0 6px rgba(57, 255, 20, 0.5);
+}
+
+@media (max-width: 860px) {
+  .controls-hint {
+    font-size: 7px;
+    max-width: 90vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .scanlines::after {
+    animation: none;
+  }
+}

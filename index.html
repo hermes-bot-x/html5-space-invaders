@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Invaders — HTML5</title>
+  <meta name="description" content="Retro 1978-style Space Invaders arcade clone in pure HTML5 Canvas + vanilla JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="crt" aria-label="Space Invaders arcade cabinet">
+    <div class="screen">
+      <canvas id="game" width="800" height="600"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
+    <p class="controls-hint">
+      &larr;/A &rarr;/D move &middot; SPACE fire &middot; P/ESC pause &middot; R restart &middot; M mute
+    </p>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
